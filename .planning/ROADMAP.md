@@ -12,7 +12,7 @@
 - tests/test_prepare_data.py — unit tests
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffolding, constants, and TDD test suite (RED)
+- [x] 01-01-PLAN.md — Project scaffolding, constants, and TDD test suite (RED)
 - [ ] 01-02-PLAN.md — Implement prepare_data.py (GREEN) and coverage gate
 
 ### Phase 2: Model Training
