@@ -1,7 +1,7 @@
 # Project State
 
-## Current Phase: 1 (Data Preparation)
-## Current Plan: 3
+## Current Phase: 2 (Model Training)
+## Current Plan: 2
 ## Status: Executing
 
 ## History
@@ -9,6 +9,7 @@
 - 2026-03-10: Planning Phase 1
 - 2026-03-10: Completed Plan 01-01 (scaffolding, constants, TDD RED tests)
 - 2026-03-10: Completed Plan 01-02 (prepare_data.py GREEN, 100% coverage)
+- 2026-03-10: Completed Plan 02-01 (model training constants, TDD RED test suite)
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -20,6 +21,8 @@
 - Virtual environment (.venv) for dependency isolation (PEP 668)
 - Used normalise_data parameter name to match test contract
 - Immutable DataFrame ops via df.assign() and .copy()
+- monkeypatch used for LR_MODEL_PATH/XGB_MODEL_PATH in save/load tests to avoid filesystem side effects
+- @pytest.mark.integration marks accuracy threshold tests that require real CSV data
 
 ## Performance Metrics
 
@@ -27,7 +30,8 @@
 |-------|------|----------|-------|-------|
 | 01    | 01   | 4min     | 2     | 7     |
 | 01    | 02   | 2min     | 2     | 1     |
+| 02    | 01   | 8min     | 2     | 3     |
 
 ## Last Session
-- **Stopped at:** Completed 01-02-PLAN.md
-- **Timestamp:** 2026-03-10T01:35:43Z
+- **Stopped at:** Completed 02-01-PLAN.md
+- **Timestamp:** 2026-03-10T01:46:00Z

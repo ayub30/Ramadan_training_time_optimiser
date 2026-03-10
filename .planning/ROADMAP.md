@@ -25,7 +25,7 @@ Plans:
 - tests/test_train_models.py — unit tests
 
 Plans:
-- [ ] 02-01-PLAN.md — TDD RED: constants additions, test suite, and shared fixtures
+- [x] 02-01-PLAN.md — TDD RED: constants additions, test suite, and shared fixtures
 - [ ] 02-02-PLAN.md — TDD GREEN: implement train_models.py, train and serialise models
 
 ### Phase 3: FastAPI Backend
