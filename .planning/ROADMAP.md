@@ -13,15 +13,20 @@
 
 Plans:
 - [x] 01-01-PLAN.md — Project scaffolding, constants, and TDD test suite (RED)
-- [ ] 01-02-PLAN.md — Implement prepare_data.py (GREEN) and coverage gate
+- [x] 01-02-PLAN.md — Implement prepare_data.py (GREEN) and coverage gate
 
 ### Phase 2: Model Training
 **Goal:** Train Logistic Regression and XGBoost, evaluate accuracy, serialise to disk.
 **Requirements:** REQ-M1, REQ-M2, REQ-M3, REQ-M4, REQ-M5, REQ-M6, REQ-NF1, REQ-NF2
+**Plans:** 2 plans
 **Deliverables:**
 - ml/train_models.py — training, evaluation, save/load functions
 - ml/models/ — saved model artefacts
 - tests/test_train_models.py — unit tests
+
+Plans:
+- [ ] 02-01-PLAN.md — TDD RED: constants additions, test suite, and shared fixtures
+- [ ] 02-02-PLAN.md — TDD GREEN: implement train_models.py, train and serialise models
 
 ### Phase 3: FastAPI Backend
 **Goal:** Serve both models via REST API with input validation and health check.
