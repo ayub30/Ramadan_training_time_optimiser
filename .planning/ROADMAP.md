@@ -5,7 +5,7 @@
 ### Phase 1: Data Preparation
 **Goal:** Load CSV, normalise features for LR, split into X/y, output clean arrays.
 **Requirements:** REQ-D1, REQ-D2, REQ-D3, REQ-D4, REQ-D5, REQ-NF1, REQ-NF2, REQ-NF3, REQ-NF4
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 **Deliverables:**
 - ml/constants.py — feature lists, normalisation divisors
 - ml/prepare_data.py — load, normalise, split functions
