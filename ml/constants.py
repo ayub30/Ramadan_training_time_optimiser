@@ -56,3 +56,10 @@ DROP_COLUMNS: Tuple[str, ...] = (
     "workout_hour",
     "source",
 )
+
+# ----- Model Training Constants -----
+MODELS_DIR: str = "ml/models"
+LR_MODEL_PATH: str = "ml/models/logistic_regression.joblib"
+XGB_MODEL_PATH: str = "ml/models/xgboost_model.json"
+RANDOM_STATE: int = 42
+TEST_SIZE: float = 0.2
