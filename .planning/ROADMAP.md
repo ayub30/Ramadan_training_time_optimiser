@@ -31,10 +31,16 @@ Plans:
 ### Phase 3: FastAPI Backend
 **Goal:** Serve both models via REST API with input validation and health check.
 **Requirements:** REQ-A1, REQ-A2, REQ-A3, REQ-A4, REQ-A5, REQ-A6, REQ-NF1, REQ-NF2
+**Plans:** 3 plans
 **Deliverables:**
 - api/schemas.py — Pydantic request/response models
 - api/main.py — FastAPI server
 - tests/test_api.py — integration tests
+
+Plans:
+- [ ] 03-01-PLAN.md — TDD RED: install deps, asyncio_mode config, test stubs (all failing)
+- [ ] 03-02-PLAN.md — Schemas + /health + CORS (4 of 7 tests GREEN)
+- [ ] 03-03-PLAN.md — /recommend inference, model singletons, coverage gate (all GREEN)
 
 ### Phase 4: React Native Mobile App
 **Goal:** Expo app with input sliders and dual-model results display.
