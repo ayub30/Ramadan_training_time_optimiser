@@ -3,20 +3,20 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-03-11T14:00:00Z"
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-03-11T14:12:00Z"
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
 
-## Current Phase: 3 (FastAPI Backend)
-## Current Plan: 3
-## Status: Executing
+## Current Phase: 3 (FastAPI Backend) — COMPLETE
+## Current Plan: 3 (complete)
+## Status: Phase 3 done — ready for Phase 4
 
 ## History
 - 2026-03-10: Project initialized with roadmap (4 phases)
@@ -27,6 +27,7 @@ progress:
 - 2026-03-10: Completed Plan 02-02 (train_models.py GREEN, models serialised, 100% coverage)
 - 2026-03-11: Completed Plan 03-01 (FastAPI TDD RED: pytest-asyncio config, 7 failing test stubs)
 - 2026-03-11: Completed Plan 03-02 (FastAPI GREEN: schemas.py + main.py, 4 tests GREEN, 2 RED by design)
+- 2026-03-11: Completed Plan 03-03 (FastAPI Wave 2: full inference, all 7 tests GREEN, 96% api/ coverage)
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -49,6 +50,9 @@ progress:
 - [Phase 03-02]: api/schemas.py has no ml/ import — bounds hardcoded per field for self-containment
 - [Phase 03-02]: CORS allow_origins=[*] per CONTEXT.md Claude's Discretion
 - [Phase 03-02]: /recommend raises NotImplementedError as stub — Wave 2 adds inference
+- [Phase 03-03]: RuntimeError startup path (lines 19-20) left untested — acceptable, fires only at import time
+- [Phase 03-03]: normalise_request iterates FEATURES tuple (not raw.items()) to preserve training column order
+- [Phase 03-03]: predict_proba(...)[:, 1][0] scalar extraction + round(..., 4) before Pydantic response
 
 ## Performance Metrics
 
@@ -60,7 +64,8 @@ progress:
 | 02    | 02   | 12min    | 2     | 2     |
 | 03    | 01   | 5min     | 2     | 3     |
 | 03    | 02   | 5min     | 2     | 2     |
+| 03    | 03   | 5min     | 2     | 1     |
 
 ## Last Session
-- **Stopped at:** Completed 03-02-PLAN.md
-- **Timestamp:** 2026-03-11T14:00:00Z
+- **Stopped at:** Completed 03-03-PLAN.md
+- **Timestamp:** 2026-03-11T14:12:00Z
