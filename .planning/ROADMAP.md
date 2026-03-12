@@ -45,7 +45,7 @@ Plans:
 ### Phase 4: React Native Mobile App
 **Goal:** Expo iOS app with full-circle sun dial showing per-slot XGBoost workout scores, prayer time markers, daily onboarding sheet, and slot summary cards.
 **Requirements:** REQ-U1, REQ-U2, REQ-U3, REQ-U4, REQ-U5
-**Plans:** 7 plans
+**Plans:** 1/7 plans complete
 **Deliverables:**
 - mobile/ — Expo TypeScript project (iOS-first, expo-dev-client)
 - SunDial SVG component — 24 arc segments, prayer markers, top-3 highlights
@@ -54,7 +54,7 @@ Plans:
 - Services — HealthKit, prayer times (Aladhan), weather (OWM), feature builder, API recommend
 
 Plans:
-- [ ] 04-01-PLAN.md — Expo scaffold, Jest config, native module mocks, RED test stubs (Wave 0)
+- [x] 04-01-PLAN.md — Expo scaffold, Jest config, native module mocks, RED test stubs (Wave 0)
 - [ ] 04-02-PLAN.md — Constants, Zustand store, MMKV persistence, utility functions (Wave 1)
 - [ ] 04-03-PLAN.md — HealthKit, prayer times, weather services + feature builder (Wave 2)
 - [ ] 04-04-PLAN.md — API recommend service with parallel slot scoring (Wave 2)
