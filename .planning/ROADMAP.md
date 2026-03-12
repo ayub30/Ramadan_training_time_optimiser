@@ -43,10 +43,21 @@ Plans:
 - [x] 03-03-PLAN.md — /recommend inference, model singletons, coverage gate (all GREEN)
 
 ### Phase 4: React Native Mobile App
-**Goal:** Expo app with input sliders and dual-model results display.
+**Goal:** Expo iOS app with full-circle sun dial showing per-slot XGBoost workout scores, prayer time markers, daily onboarding sheet, and slot summary cards.
 **Requirements:** REQ-U1, REQ-U2, REQ-U3, REQ-U4, REQ-U5
+**Plans:** 7 plans
 **Deliverables:**
-- mobile/ — Expo TypeScript project
-- Input screen with feature sliders
-- Results screen with probability bars
-- API integration service
+- mobile/ — Expo TypeScript project (iOS-first, expo-dev-client)
+- SunDial SVG component — 24 arc segments, prayer markers, top-3 highlights
+- OnboardingSheet — daily suhoor carb + water intake capture
+- SlotCard — tapped slot summary with natural language description
+- Services — HealthKit, prayer times (Aladhan), weather (OWM), feature builder, API recommend
+
+Plans:
+- [ ] 04-01-PLAN.md — Expo scaffold, Jest config, native module mocks, RED test stubs (Wave 0)
+- [ ] 04-02-PLAN.md — Constants, Zustand store, MMKV persistence, utility functions (Wave 1)
+- [ ] 04-03-PLAN.md — HealthKit, prayer times, weather services + feature builder (Wave 2)
+- [ ] 04-04-PLAN.md — API recommend service with parallel slot scoring (Wave 2)
+- [ ] 04-05-PLAN.md — SunDial SVG component, DialSegment, PrayerMarker, color coding (Wave 3)
+- [ ] 04-06-PLAN.md — OnboardingSheet + SlotCard overlay components (Wave 3)
+- [ ] 04-07-PLAN.md — App.tsx integration wiring + human verify checkpoint (Wave 4)
