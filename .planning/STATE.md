@@ -3,20 +3,20 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-12T19:23:21Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-12T20:05:00Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 14
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
 
 ## Current Phase: 4 (React Native Mobile App) — IN PROGRESS
-## Current Plan: 1 (complete)
-## Status: Phase 4 plan 01 done — Expo scaffold + TDD RED harness complete
+## Current Plan: 2 (complete)
+## Status: Phase 4 plan 02 done — Foundation layer: constants, Zustand/MMKV store, utility functions
 
 ## History
 - 2026-03-10: Project initialized with roadmap (4 phases)
@@ -29,6 +29,7 @@ progress:
 - 2026-03-11: Completed Plan 03-02 (FastAPI GREEN: schemas.py + main.py, 4 tests GREEN, 2 RED by design)
 - 2026-03-11: Completed Plan 03-03 (FastAPI Wave 2: full inference, all 7 tests GREEN, 96% api/ coverage)
 - 2026-03-12: Completed Plan 04-01 (Expo scaffold, Jest config, native mocks, 6 RED test stubs)
+- 2026-03-12: Completed Plan 04-02 (FEATURES tuple, ModelKey, RAMADAN constants, Zustand/MMKV store, timeSlots/hydration/dialGeometry utils)
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -58,6 +59,9 @@ progress:
 - [Phase 04-01]: Reanimated mapped to official mock.js via moduleNameMapper to avoid native setup
 - [Phase 04-01]: jest, ts-node, babel-preset-expo installed manually (not bundled by jest-expo template)
 - [Phase 04-01]: --legacy-peer-deps used for all npm installs (RNTL peer conflict with jest-expo)
+- [Phase 04-02]: polarToCartesian uses standard math angles; arcPath applies -90° offset for clock-face top alignment
+- [Phase 04-02]: interpolateWaterLast4h uses modular arithmetic for overnight fasting window crossing midnight
+- [Phase 04-02]: Zustand set() uses () => ({...}) factory form (immutable pattern)
 
 ## Performance Metrics
 
@@ -71,7 +75,8 @@ progress:
 | 03    | 02   | 5min     | 2     | 2     |
 | 03    | 03   | 5min     | 2     | 1     |
 | 04    | 01   | 6min     | 2     | 14    |
+| 04    | 02   | 8min     | 2     | 8     |
 
 ## Last Session
-- **Stopped at:** Completed 04-01-PLAN.md
-- **Timestamp:** 2026-03-12T19:23:21Z
+- **Stopped at:** Completed 04-02-PLAN.md
+- **Timestamp:** 2026-03-12T20:05:00Z
