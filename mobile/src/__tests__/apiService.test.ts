@@ -7,6 +7,14 @@ import { predictSlot } from '../../src/services/apiService';
 const mockFetch = jest.fn();
 global.fetch = mockFetch;
 
+beforeAll(() => {
+  process.env.EXPO_PUBLIC_API_URL = 'http://localhost:8000';
+});
+
+afterAll(() => {
+  delete process.env.EXPO_PUBLIC_API_URL;
+});
+
 const sampleFeatures = {
   hour_sin: 0.866,
   hour_cos: 0.5,
