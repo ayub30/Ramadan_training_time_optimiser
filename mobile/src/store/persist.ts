@@ -2,13 +2,13 @@
  * MMKV-backed storage adapter for Zustand persist middleware.
  * Wraps react-native-mmkv with the createJSONStorage contract.
  */
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 import { createJSONStorage } from 'zustand/middleware';
 
-const storage = new MMKV({ id: 'app-store' });
+const storage = createMMKV({ id: 'app-store' });
 
 export const mmkvStorage = createJSONStorage(() => ({
   getItem: (key: string): string | null => storage.getString(key) ?? null,
   setItem: (key: string, value: string): void => storage.set(key, value),
-  removeItem: (key: string): void => storage.delete(key),
+  removeItem: (key: string): void => { storage.remove(key); },
 }));
