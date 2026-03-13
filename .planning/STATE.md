@@ -2,21 +2,21 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Completed 04-04-PLAN.md
-last_updated: "2026-03-13T15:37:39.500Z"
+status: in_progress
+stopped_at: Completed 04-06-PLAN.md
+last_updated: "2026-03-13T15:50:00Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 14
-  completed_plans: 11
+  completed_plans: 13
 ---
 
 # Project State
 
 ## Current Phase: 4 (React Native Mobile App) — IN PROGRESS
-## Current Plan: 3 (complete)
-## Status: Phase 4 plan 03 done — Data pipeline: HealthKit, weather, prayer times services + feature builder
+## Current Plan: 6 (complete)
+## Status: Phase 4 plan 06 done — OnboardingSheet, SlotCard, PrayerOverride components + MMKV prayer override merge; 6/6 tests GREEN
 
 ## History
 - 2026-03-10: Project initialized with roadmap (4 phases)
@@ -31,6 +31,9 @@ progress:
 - 2026-03-12: Completed Plan 04-01 (Expo scaffold, Jest config, native mocks, 6 RED test stubs)
 - 2026-03-12: Completed Plan 04-02 (FEATURES tuple, ModelKey, RAMADAN constants, Zustand/MMKV store, timeSlots/hydration/dialGeometry utils)
 - 2026-03-13: Completed Plan 04-03 (HealthKit mock/prod service, Aladhan prayer-times MMKV cache, OWM weather, 15-feature pure builder, 18 tests GREEN)
+- 2026-03-13: Completed Plan 04-04 (API service, score orchestration, SlotCard component)
+- 2026-03-13: Completed Plan 04-05 (SunDial SVG dial, DialSegment animation, PrayerMarker, dialColors; 6 tests GREEN)
+- 2026-03-13: Completed Plan 04-06 (OnboardingSheet, SlotCard, PrayerOverride; 6 tests GREEN; MMKV override merge in prayerTimes.ts)
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -69,6 +72,14 @@ progress:
 - [Phase 04-03]: clearCache() exported from prayerTimes.ts for MMKV singleton test isolation
 - [Phase 04-04]: DataContext interface defined in apiService.ts to prevent circular imports with featureBuilder.ts
 - [Phase 04-04]: Test sets EXPO_PUBLIC_API_URL in beforeAll/afterAll for env isolation
+- [Phase 04-05]: Test files authoritative in TDD — dialColors.ts/getDialColor created (not scoreColor.ts/scoreToColor) to match test import
+- [Phase 04-05]: SunDial props use scores: number[] and onSlotPress to match test contract
+- [Phase 04-05]: Local Reanimated mock created to bypass react-native-worklets native crash in Jest
+- [Phase 04-05]: DialSegment wrapped in Pressable with accessibilityState.selected for testable selection state
+- [Phase 04-06]: OnboardingSheet renders plain View (not BottomSheetModal) — test contract uses direct getByTestId queries incompatible with modal portals
+- [Phase 04-06]: SlotCard accepts (score: number, summary: string, hour: number) not SlotScore object — tests are authoritative over plan action block
+- [Phase 04-06]: PrayerOverride uses separate MMKV instance (prayer-override-cache) to avoid key collisions with prayer-cache
+- [Phase 04-06]: fetchPrayerTimes merges overrides at all return paths immutably via spread: { ...fetched, ...overrides }
 
 ## Performance Metrics
 
@@ -84,8 +95,10 @@ progress:
 | 04    | 01   | 6min     | 2     | 14    |
 | 04    | 02   | 8min     | 2     | 8     |
 | 04    | 03   | 18min    | 2     | 6     |
-| Phase 04 P04 | 8min | 1 tasks | 2 files |
+| 04    | 04   | 8min     | 1     | 2     |
+| 04    | 05   | 18min    | 2     | 6     |
+| 04    | 06   | 8min     | 3     | 4     |
 
 ## Last Session
-- **Stopped at:** Completed 04-04-PLAN.md
-- **Timestamp:** 2026-03-13T00:00:00Z
+- **Stopped at:** Completed 04-06-PLAN.md
+- **Timestamp:** 2026-03-13T15:50:00Z
