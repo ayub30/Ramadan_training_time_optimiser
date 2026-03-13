@@ -1,9 +1,10 @@
 /**
  * Prayer times service — fetches from Aladhan API with MMKV cache (24h TTL).
  * Cache key: prayer-{YYYY-MM-DD}. Falls back to yesterday's cached data if fetch fails.
+ * Merges MMKV prayer overrides (prayer-override-{YYYY-MM-DD}) over fetched values.
  * Throws ServiceError if no data is available at all.
  */
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
 export class ServiceError extends Error {
   constructor(
@@ -23,7 +24,8 @@ export interface PrayerTimes {
   Isha: string;
 }
 
-const storage = new MMKV({ id: 'prayer-cache' });
+const storage = createMMKV({ id: 'prayer-cache' });
+const overrideStorage = createMMKV({ id: 'prayer-override-cache' });
 
 function todayKey(): string {
   const d = new Date();
@@ -56,11 +58,27 @@ function parsePrayerTimes(json: {
 }
 
 /**
+ * Load manual prayer time overrides from MMKV for today.
+ * Returns partial PrayerTimes — only overridden prayers are present.
+ */
+function loadTodayOverrides(): Partial<PrayerTimes> {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const key = `prayer-override-${yyyy}-${mm}-${dd}`;
+  const raw = overrideStorage.getString(key);
+  if (!raw) return {};
+  return JSON.parse(raw) as Partial<PrayerTimes>;
+}
+
+/**
  * Clear the prayer times cache — intended for testing only.
  * @internal
  */
 export function clearCache(): void {
   storage.clearAll();
+  overrideStorage.clearAll();
 }
 
 /**
@@ -73,10 +91,11 @@ export async function fetchPrayerTimes(
   lat: number,
   lon: number,
 ): Promise<PrayerTimes> {
+  const overrides = loadTodayOverrides();
   const key = todayKey();
   const cached = storage.getString(key);
   if (cached) {
-    return JSON.parse(cached) as PrayerTimes;
+    return { ...(JSON.parse(cached) as PrayerTimes), ...overrides };
   }
 
   try {
@@ -99,12 +118,12 @@ export async function fetchPrayerTimes(
 
     const times = parsePrayerTimes(json);
     storage.set(key, JSON.stringify(times));
-    return times;
+    return { ...times, ...overrides };
   } catch (err) {
     // Fallback: try yesterday's cache
     const fallback = storage.getString(yesterdayKey());
     if (fallback) {
-      return JSON.parse(fallback) as PrayerTimes;
+      return { ...(JSON.parse(fallback) as PrayerTimes), ...overrides };
     }
     if (err instanceof ServiceError) {
       throw err;
