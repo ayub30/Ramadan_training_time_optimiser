@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 04-06-PLAN.md
-last_updated: "2026-03-13T15:50:00Z"
+stopped_at: "Checkpoint 04-07: awaiting human-verify of end-to-end app flow in iOS Simulator"
+last_updated: "2026-03-13T16:21:00Z"
 progress:
   total_phases: 4
   completed_phases: 3
@@ -15,8 +15,8 @@ progress:
 # Project State
 
 ## Current Phase: 4 (React Native Mobile App) — IN PROGRESS
-## Current Plan: 6 (complete)
-## Status: Phase 4 plan 06 done — OnboardingSheet, SlotCard, PrayerOverride components + MMKV prayer override merge; 6/6 tests GREEN
+## Current Plan: 7 (checkpoint — awaiting human verify)
+## Status: Phase 4 plan 07 tasks 1+2 done — App.tsx wired, parallel data fetch, MMKV score cache, 9 suites 33 tests GREEN; checkpoint:human-verify pending
 
 ## History
 - 2026-03-10: Project initialized with roadmap (4 phases)
@@ -34,6 +34,7 @@ progress:
 - 2026-03-13: Completed Plan 04-04 (API service, score orchestration, SlotCard component)
 - 2026-03-13: Completed Plan 04-05 (SunDial SVG dial, DialSegment animation, PrayerMarker, dialColors; 6 tests GREEN)
 - 2026-03-13: Completed Plan 04-06 (OnboardingSheet, SlotCard, PrayerOverride; 6 tests GREEN; MMKV override merge in prayerTimes.ts)
+- 2026-03-13: Plan 04-07 tasks 1+2 complete (App.tsx integration wiring; 9 suites 33 tests GREEN); checkpoint:human-verify pending
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -80,6 +81,10 @@ progress:
 - [Phase 04-06]: SlotCard accepts (score: number, summary: string, hour: number) not SlotScore object — tests are authoritative over plan action block
 - [Phase 04-06]: PrayerOverride uses separate MMKV instance (prayer-override-cache) to avoid key collisions with prayer-cache
 - [Phase 04-06]: fetchPrayerTimes merges overrides at all return paths immutably via spread: { ...fetched, ...overrides }
+- [Phase 04-07]: App.tsx holds AppDataContext locally (not imported) to avoid circular deps with apiService.ts
+- [Phase 04-07]: dialScores = (lr_probability + xgb_probability) / 2 — composite score for SunDial colour mapping
+- [Phase 04-07]: tsconfig types:[jest] + @types/jest installed — pre-existing tsc error auto-fix (Rule 1)
+- [Phase 04-07]: .env.production added explicitly to .gitignore (*.env*.local glob only covers .local suffix)
 
 ## Performance Metrics
 
@@ -98,7 +103,8 @@ progress:
 | 04    | 04   | 8min     | 1     | 2     |
 | 04    | 05   | 18min    | 2     | 6     |
 | 04    | 06   | 8min     | 3     | 4     |
+| 04    | 07   | 15min    | 2     | 6     |
 
 ## Last Session
-- **Stopped at:** Completed 04-06-PLAN.md
-- **Timestamp:** 2026-03-13T15:50:00Z
+- **Stopped at:** Checkpoint 04-07 — awaiting human-verify of end-to-end app flow in iOS Simulator
+- **Timestamp:** 2026-03-13T16:21:00Z
