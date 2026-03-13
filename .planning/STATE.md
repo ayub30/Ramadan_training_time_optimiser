@@ -3,20 +3,20 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-03-12T20:05:00Z"
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-03-13T00:00:00Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 14
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
 
 ## Current Phase: 4 (React Native Mobile App) — IN PROGRESS
-## Current Plan: 2 (complete)
-## Status: Phase 4 plan 02 done — Foundation layer: constants, Zustand/MMKV store, utility functions
+## Current Plan: 3 (complete)
+## Status: Phase 4 plan 03 done — Data pipeline: HealthKit, weather, prayer times services + feature builder
 
 ## History
 - 2026-03-10: Project initialized with roadmap (4 phases)
@@ -30,6 +30,7 @@ progress:
 - 2026-03-11: Completed Plan 03-03 (FastAPI Wave 2: full inference, all 7 tests GREEN, 96% api/ coverage)
 - 2026-03-12: Completed Plan 04-01 (Expo scaffold, Jest config, native mocks, 6 RED test stubs)
 - 2026-03-12: Completed Plan 04-02 (FEATURES tuple, ModelKey, RAMADAN constants, Zustand/MMKV store, timeSlots/hydration/dialGeometry utils)
+- 2026-03-13: Completed Plan 04-03 (HealthKit mock/prod service, Aladhan prayer-times MMKV cache, OWM weather, 15-feature pure builder, 18 tests GREEN)
 
 ## Decisions
 - Two models: Logistic Regression (normalised) + XGBoost (raw)
@@ -62,6 +63,10 @@ progress:
 - [Phase 04-02]: polarToCartesian uses standard math angles; arcPath applies -90° offset for clock-face top alignment
 - [Phase 04-02]: interpolateWaterLast4h uses modular arithmetic for overnight fasting window crossing midnight
 - [Phase 04-02]: Zustand set() uses () => ({...}) factory form (immutable pattern)
+- [Phase 04-03]: featureBuilder interface follows test contract (SlotInput + flat ctx) not plan action block — test is authoritative in TDD
+- [Phase 04-03]: react-native-mmkv v3 exports MMKV as type-only; createMMKV() is the factory value
+- [Phase 04-03]: process.env['EXPO_PUBLIC_OWM_KEY'] computed access bypasses babel-preset-expo static inlining
+- [Phase 04-03]: clearCache() exported from prayerTimes.ts for MMKV singleton test isolation
 
 ## Performance Metrics
 
@@ -76,7 +81,8 @@ progress:
 | 03    | 03   | 5min     | 2     | 1     |
 | 04    | 01   | 6min     | 2     | 14    |
 | 04    | 02   | 8min     | 2     | 8     |
+| 04    | 03   | 18min    | 2     | 6     |
 
 ## Last Session
-- **Stopped at:** Completed 04-02-PLAN.md
-- **Timestamp:** 2026-03-12T20:05:00Z
+- **Stopped at:** Completed 04-03-PLAN.md
+- **Timestamp:** 2026-03-13T00:00:00Z
