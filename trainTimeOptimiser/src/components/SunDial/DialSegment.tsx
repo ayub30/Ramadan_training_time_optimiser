@@ -1,15 +1,12 @@
 /**
- * DialSegment — single animated arc segment of the SunDial.
- * Uses react-native-svg Path + react-native-reanimated for opacity animation.
+ * DialSegment — single arc segment of the SunDial.
+ *
+ * Returns native SVG elements (G + Path) so it can be composed directly
+ * inside the parent <Svg> container. Do NOT wrap in View or Pressable.
+ * Press events are handled via Path's onPress prop (react-native-svg).
  */
-import React, { useEffect } from 'react';
-import { Pressable } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-} from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import React from 'react';
+import { G, Path } from 'react-native-svg';
 import { getDialColor } from '../../utils/dialColors';
 
 interface DialSegmentProps {
@@ -29,37 +26,31 @@ export function DialSegment({
   onPress,
   testID,
 }: DialSegmentProps): React.ReactElement {
-  const opacity = useSharedValue(0);
-
-  useEffect(() => {
-    opacity.value = withTiming(dimmed ? 0.25 : 1, { duration: 400 });
-  }, [dimmed]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
   const color = getDialColor(score);
-  const strokeWidth = selected ? 3 : 1;
+  const opacity = dimmed ? 0.18 : selected ? 1 : 0.9;
+  const stroke = selected ? 'rgba(255,255,255,0.65)' : '#08080F';
+  const strokeWidth = selected ? 2.5 : 0.8;
 
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityState={{ selected }}
-      testID={testID}
-    >
-      <Animated.View style={animatedStyle}>
-        <Svg width={320} height={320}>
-          <Path
-            d={pathD}
-            fill={color}
-            stroke={selected ? 'rgba(255,255,255,0.4)' : '#1A1A2E'}
-            strokeWidth={strokeWidth}
-            fillOpacity={selected ? 0.85 : 1}
-          />
-        </Svg>
-      </Animated.View>
-    </Pressable>
+    <G opacity={opacity} testID={testID}>
+      <Path
+        d={pathD}
+        fill={color}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeLinejoin="round"
+        onPress={onPress}
+      />
+      {/* Glow overlay on selected */}
+      {selected && (
+        <Path
+          d={pathD}
+          fill="rgba(255,255,255,0.12)"
+          stroke="none"
+          onPress={onPress}
+        />
+      )}
+    </G>
   );
 }
 

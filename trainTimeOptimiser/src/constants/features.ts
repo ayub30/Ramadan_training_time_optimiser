@@ -16,7 +16,6 @@ export const FEATURES = [
   'fasting_hours',
   'water_last_4h',
   'suhoor_carb',
-  'water_intake',
   'duration_min',
 ] as const;
 

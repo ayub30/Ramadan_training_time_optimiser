@@ -1,8 +1,9 @@
 /**
- * PrayerMarker — gold pin on the outer dial ring for each prayer time.
+ * PrayerMarker — clean gold tick mark + label on the outer dial ring.
+ * Replaces the old dot+text with a crisp radial tick line and angled label.
  */
 import React from 'react';
-import { G, Circle, Text } from 'react-native-svg';
+import { G, Line, Text } from 'react-native-svg';
 import { polarToCartesian } from '../../utils/dialGeometry';
 
 interface PrayerMarkerProps {
@@ -20,27 +21,35 @@ export function PrayerMarker({
   cy,
   r,
 }: PrayerMarkerProps): React.ReactElement {
-  // Place marker on the outer edge of the ring
-  const markerR = r + 10;
-  const pos = polarToCartesian(cx, cy, markerR, angleDeg - 90);
+  // Tick starts just outside outer ring, extends further out
+  const tickInner = polarToCartesian(cx, cy, r + 3, angleDeg - 90);
+  const tickOuter = polarToCartesian(cx, cy, r + 16, angleDeg - 90);
+  // Label placed beyond the tick
+  const labelPos = polarToCartesian(cx, cy, r + 28, angleDeg - 90);
 
   return (
-    <G>
-      <Circle
-        cx={pos.x}
-        cy={pos.y}
-        r={5}
-        fill="#C9A84C"
-        testID={`prayer-marker-${name}`}
+    <G testID={`prayer-marker-${name}`}>
+      {/* Gold tick line */}
+      <Line
+        x1={tickInner.x}
+        y1={tickInner.y}
+        x2={tickOuter.x}
+        y2={tickOuter.y}
+        stroke="#C9A84C"
+        strokeWidth={2.5}
+        strokeLinecap="round"
       />
+      {/* Prayer name label */}
       <Text
-        x={pos.x}
-        y={pos.y - 10}
-        fill="#E8E8E8"
-        fontSize={9}
+        x={labelPos.x}
+        y={labelPos.y + 3}
+        fill="#C9A84C"
+        fontSize={7.5}
+        fontWeight="700"
         textAnchor="middle"
+        letterSpacing={0.5}
       >
-        {name}
+        {name.toUpperCase()}
       </Text>
     </G>
   );

@@ -23,3 +23,4 @@ class RecommendRequest(BaseModel):
 class RecommendResponse(BaseModel):
     lr_probability: float
     xgb_probability: float
+    nn_probability: float

@@ -13,9 +13,7 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { createMMKV } from 'react-native-mmkv';
-
-const storage = createMMKV({ id: 'prayer-override-cache' });
+import { applyOverrides } from '../../services/prayerTimes';
 
 const PRAYER_NAMES = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] as const;
 type PrayerName = (typeof PRAYER_NAMES)[number];
@@ -44,22 +42,6 @@ function todayDateString(): string {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-export function getOverrideKey(date: string): string {
-  return `prayer-override-${date}`;
-}
-
-export function loadOverrides(date: string): Partial<PrayerTimes> {
-  const raw = storage.getString(getOverrideKey(date));
-  if (!raw) return {};
-  return JSON.parse(raw) as Partial<PrayerTimes>;
-}
-
-export function saveOverrides(
-  date: string,
-  overrides: Partial<PrayerTimes>,
-): void {
-  storage.set(getOverrideKey(date), JSON.stringify(overrides));
-}
 
 export default function PrayerOverride({
   prayerTimes,
@@ -107,8 +89,7 @@ export default function PrayerOverride({
       }
     }
 
-    const today = todayDateString();
-    saveOverrides(today, overrides);
+    applyOverrides(overrides);
     onSave(overrides);
     onDismiss();
   }

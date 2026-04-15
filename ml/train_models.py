@@ -15,6 +15,8 @@ from xgboost import XGBClassifier
 
 from ml.constants import LR_MODEL_PATH, MODELS_DIR, RANDOM_STATE, XGB_MODEL_PATH
 
+NN_MODEL_PATH: str = f"{MODELS_DIR}/nn_model.pkl"
+
 
 def train_logistic_regression(
     x_train: pd.DataFrame,
@@ -64,7 +66,11 @@ def train_xgboost(
         Fitted XGBoost classifier instance.
     """
     model = XGBClassifier(
-        n_estimators=100,
+        n_estimators=300,
+        max_depth=4,
+        learning_rate=0.05,
+        subsample=0.8,
+        colsample_bytree=0.8,
         eval_metric="logloss",
         random_state=random_state,
     )
@@ -172,3 +178,53 @@ def load_xgb_model(path: str = None) -> XGBClassifier:
     model = XGBClassifier()
     model.load_model(resolved_path)
     return model
+
+
+def load_nn_model(path: str = None):  # noqa: ANN201
+    """Load a serialised Neural Network (MLPClassifier) model from disk.
+
+    Parameters
+    ----------
+    path:
+        File path to the ``.pkl`` file.  Defaults to NN_MODEL_PATH constant.
+
+    Returns
+    -------
+    MLPClassifier
+        Deserialised fitted model ready for inference.
+    """
+    import ml.train_models as _self
+    resolved_path = path if path is not None else _self.NN_MODEL_PATH
+    return joblib.load(resolved_path)
+
+
+if __name__ == "__main__":
+    from sklearn.model_selection import train_test_split
+    from ml.constants import CSV_PATH, TEST_SIZE
+    from ml.prepare_data import prepare_pipeline
+
+    print("Loading data from", CSV_PATH)
+    # LR uses normalised features; XGBoost uses raw features (API matches this)
+    X_norm, y = prepare_pipeline(CSV_PATH, normalise_data=True)
+    X_raw, _  = prepare_pipeline(CSV_PATH, normalise_data=False)
+
+    X_norm_train, X_norm_test, y_train, y_test = train_test_split(
+        X_norm, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
+    )
+    X_raw_train, X_raw_test, _, _ = train_test_split(
+        X_raw, y, test_size=TEST_SIZE, random_state=RANDOM_STATE
+    )
+
+    print("\nTraining Logistic Regression (normalised features)...")
+    lr = train_logistic_regression(X_norm_train, y_train)
+    save_lr_model(lr)
+    lr_metrics = evaluate_model(lr, X_norm_test, y_test)
+    print(f"  Saved → {LR_MODEL_PATH}  accuracy: {lr_metrics['accuracy']:.4f}")
+
+    print("Training XGBoost (raw features)...")
+    xgb = train_xgboost(X_raw_train, y_train)
+    save_xgb_model(xgb)
+    xgb_metrics = evaluate_model(xgb, X_raw_test, y_test)
+    print(f"  Saved → {XGB_MODEL_PATH}  accuracy: {xgb_metrics['accuracy']:.4f}")
+
+    print("\nDone. Run 'python -m ml.train_neural_net' to also train the neural net.")

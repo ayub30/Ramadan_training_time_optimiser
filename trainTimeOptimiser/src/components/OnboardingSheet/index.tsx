@@ -52,20 +52,25 @@ export default function OnboardingSheet({
 
   return (
     <View testID="onboarding-sheet" style={styles.container}>
-      <Text style={styles.title}>Daily Inputs</Text>
+      <Text style={styles.title}>Before You Train</Text>
+      <Text style={styles.subtitle}>
+        Your answers directly affect your slot scores — be honest!
+      </Text>
 
-      <Text style={styles.label}>Meal Quality (suhoor carb)</Text>
+      <Text style={styles.label}>How many grams of carbs did you eat at Suhoor?</Text>
+      <Text style={styles.hint}>0 = skipped suhoor · 50 = average meal · 100 = large meal</Text>
       <TextInput
         testID="input-suhoor-carb"
         style={styles.input}
         value={suhoorCarbText}
         onChangeText={setSuhoorCarbText}
         keyboardType="numeric"
-        placeholder="0–100"
+        placeholder="e.g. 50"
         placeholderTextColor="#888"
       />
 
-      <Text style={styles.label}>Water Intake (litres)</Text>
+      <Text style={styles.label}>How much water have you had since Suhoor? (litres)</Text>
+      <Text style={styles.hint}>Low water = worse scores · aim for 2–3L before evening</Text>
       <TextInput
         testID="input-water-intake"
         style={styles.input}
@@ -75,7 +80,7 @@ export default function OnboardingSheet({
           setError(null);
         }}
         keyboardType="numeric"
-        placeholder="0–5"
+        placeholder="e.g. 1.5"
         placeholderTextColor="#888"
       />
 
@@ -90,7 +95,7 @@ export default function OnboardingSheet({
         style={styles.confirmButton}
         onPress={handleConfirm}
       >
-        <Text style={styles.confirmText}>Confirm</Text>
+        <Text style={styles.confirmText}>Show My Best Training Times</Text>
       </Pressable>
     </View>
   );
@@ -107,7 +112,18 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 20,
     fontWeight: 'bold',
+    marginBottom: 6,
+  },
+  subtitle: {
+    color: '#AAAAAA',
+    fontSize: 13,
     marginBottom: 20,
+  },
+  hint: {
+    color: '#888888',
+    fontSize: 12,
+    marginBottom: 8,
+    marginTop: -4,
   },
   label: {
     color: '#FFFFFF',

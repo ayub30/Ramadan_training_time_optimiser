@@ -1,14 +1,8 @@
 /**
- * MMKV-backed storage adapter for Zustand persist middleware.
- * Wraps react-native-mmkv with the createJSONStorage contract.
+ * AsyncStorage-backed storage adapter for Zustand persist middleware.
+ * Uses @react-native-async-storage/async-storage — compatible with Expo Go.
  */
-import { MMKV } from 'react-native-mmkv';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createJSONStorage } from 'zustand/middleware';
 
-const storage = new MMKV({ id: 'app-store' });
-
-export const mmkvStorage = createJSONStorage(() => ({
-  getItem: (key: string): string | null => storage.getString(key) ?? null,
-  setItem: (key: string, value: string): void => storage.set(key, value),
-  removeItem: (key: string): void => { storage.remove(key); },
-}));
+export const mmkvStorage = createJSONStorage(() => AsyncStorage);

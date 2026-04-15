@@ -10,6 +10,7 @@ export interface SlotScore {
   slot: Date;
   lr_probability: number;
   xgb_probability: number;
+  nn_probability: number;
 }
 
 export interface PrayerTimes {

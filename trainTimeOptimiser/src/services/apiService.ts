@@ -33,11 +33,13 @@ export interface SlotPrediction {
   slot: Date;
   lr_probability: number;
   xgb_probability: number;
+  nn_probability: number;
 }
 
 export interface RecommendResponse {
   lr_probability: number;
   xgb_probability: number;
+  nn_probability: number;
 }
 
 /**
@@ -75,6 +77,9 @@ export async function predictSlot(
   });
 
   if (!response.ok) {
+    const detail = await response.text();
+    console.warn('[API] 422 detail:', detail);
+    console.warn('[API] Payload sent:', JSON.stringify(body));
     throw new ApiError(response.status, `Recommend failed: ${response.status}`);
   }
 
@@ -82,19 +87,39 @@ export async function predictSlot(
 }
 
 /**
- * Score all 24 time slots in parallel using Promise.all.
+ * Score all time slots in parallel using Promise.all.
  * Never uses sequential await in a loop.
+ *
+ * @param fajrHour - Decimal hour of Fajr prayer (e.g. 5.5 = 05:30).
+ *   Used to compute per-slot fasting_hours = slot_hour - fajrHour.
+ *   Defaults to 5.5 if not provided.
  */
 export async function predictAllSlots(
   date: Date,
   features: FeaturePayload,
+  fajrHour: number = 5.5,
 ): Promise<SlotPrediction[]> {
   const slots = generateSlots(date);
 
   // Use Promise.all — NEVER sequential await in a loop
   return Promise.all(
     slots.map(async (slot): Promise<SlotPrediction> => {
-      const prediction = await predictSlot(features);
+      const hour = slot.getHours() + slot.getMinutes() / 60;
+      const hourAngle = (2 * Math.PI * hour) / 24;
+      // After Iftar (~18:30) and before Fajr the fast is already broken — fasting hours = 0.
+      // Only count fasting hours during the actual fasting window (Fajr → Iftar).
+      const iftarHour = 18.5;
+      const fastingHours =
+        hour >= iftarHour || hour < fajrHour
+          ? 0
+          : Math.min(hour - fajrHour, 17);
+      const slotFeatures: FeaturePayload = {
+        ...features,
+        hour_sin: Math.sin(hourAngle),
+        hour_cos: Math.cos(hourAngle),
+        fasting_hours: fastingHours,
+      };
+      const prediction = await predictSlot(slotFeatures);
       return { slot, ...prediction };
     }),
   );
